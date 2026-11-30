@@ -1,5 +1,5 @@
 title: Karan Kapoor
-description: Staff Software Engineer working on distributed systems, AI, and engineering leadership. Notes and small tools on the side.
+description: Principal Engineer working on distributed systems, AI, and engineering leadership. Notes and small tools on the side.
 author: Karan Kapoor
 email: karankapoor.nsit@gmail.com
 
@@ -116,7 +116,7 @@ hero: "Hello, world! I am Karan"
 
 # One place for "who I am / what I'm doing now". Rendered on the homepage
 # (Currently) and by the console's `whoami`. Edit here, both update.
-whoami: "Karan Kapoor — Staff Software Engineer at Zepto. I lead product and infrastructure engineering teams, and I put as much care into growing engineers and a healthy engineering culture as into the systems themselves."
+whoami: "Karan Kapoor — Principal Engineer at Zepto. I lead product and infrastructure engineering teams, and I put as much care into growing engineers and a healthy engineering culture as into the systems themselves."
 now:
   - "Building a self-healing catalog at Zepto: catalog rules enforced with GenAI."
   - "Driving standardisation across Zepto's cache platform."

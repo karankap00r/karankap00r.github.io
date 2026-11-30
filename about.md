@@ -4,7 +4,9 @@ title: About
 permalink: /about/
 ---
 
-Hi, I'm Karan. I'm a Staff Software Engineer at [Zepto](https://www.zepto.com) in Bengaluru. Most of my career has been on the systems that move money and inventory — UPI at Paytm, wallets and lending at Grab, and now the finance, catalog, and infrastructure platforms at Zepto. The full history, with the numbers that are public, is on the [career page](/career/).
+<img class="portrait" src="{{ '/assets/img/karan.jpg' | relative_url }}" alt="Karan Kapoor" width="640" height="640">
+
+Hi, I'm Karan. I'm a Principal Engineer at [Zepto](https://www.zepto.com) in Bengaluru. Most of my career has been on the systems that move money and inventory — UPI at Paytm, wallets and lending at Grab, and now the finance, catalog, and infrastructure platforms at Zepto. The full history, with the numbers that are public, is on the [career page](/career/).
 
 What I care about: distributed systems that stay boring under load, cost as a first-class engineering constraint, and the odd new shape of building software with LLMs. That last one is slowly taking up a growing share of both my day job and my evenings.
 
