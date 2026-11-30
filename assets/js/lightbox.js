@@ -20,7 +20,7 @@
     if (last) last.focus();
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.page-body img'), function (im) {
+  Array.prototype.forEach.call(document.querySelectorAll('.page-body img:not(.portrait)'), function (im) {
     im.classList.add('zoomable'); im.tabIndex = 0; im.setAttribute('role', 'button'); im.title = 'Expand';
     function go() {
       last = im;

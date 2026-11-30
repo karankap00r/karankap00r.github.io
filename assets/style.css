@@ -654,6 +654,8 @@ body.snapped main li:nth-child(even), body.snapped main p:nth-of-type(even) {
 :root[data-flip] .site-header, :root[data-flip] main, :root[data-flip] .site-footer,
 :root[data-flip] #ambient, :root[data-flip] #ambient-ui, :root[data-flip] #pets,
 :root[data-flip] .console, :root[data-flip] #rain { filter: invert(1) hue-rotate(180deg); }
+/* photos are content, not palette: undo the flip so they never show as negatives */
+:root[data-flip] main img { filter: invert(1) hue-rotate(180deg); }
 
 /* invert+hue-rotate keeps hue but not contrast for saturated palettes. These
    flip-only tokens are pre-compensated so what the reader sees AFTER the
@@ -1439,3 +1441,10 @@ body.lightbox-open { overflow: hidden; }
   .hero-name { font-size: 1.7rem; }
   .hero-bio { font-size: 1.05rem; }
 }
+
+/* About page portrait: beside the opening paragraphs on wide screens, above them on phones. */
+.page-body .portrait {
+  float: right; width: 168px; height: 168px; margin: 0.3rem 0 1rem 1.75rem;
+  border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--rule);
+}
+@media (max-width: 560px) { .page-body .portrait { float: none; display: block; width: 132px; height: 132px; margin: 0 0 1.25rem; } }
