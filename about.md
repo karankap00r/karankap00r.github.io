@@ -14,4 +14,4 @@ Outside work, I build small things: tools I wanted for myself, AI skills and pro
 
 ## Reach out
 
-Email me at [{{ site.email }}](mailto:{{ site.email }}), or find me on [LinkedIn](https://www.linkedin.com/in/kk1610/), [GitHub](https://github.com/karankap00r), [Medium](https://karankap00r.medium.com/), and [Google Scholar](https://scholar.google.com/citations?user=Fe-cQ4YAAAAJ).
+My résumé is [here as a PDF](/resume.pdf). Email me at [{{ site.email }}](mailto:{{ site.email }}), or find me on [LinkedIn](https://www.linkedin.com/in/kk1610/), [GitHub](https://github.com/karankap00r), [Medium](https://karankap00r.medium.com/), and [Google Scholar](https://scholar.google.com/citations?user=Fe-cQ4YAAAAJ).

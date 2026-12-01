@@ -7,6 +7,7 @@ permalink: /career/
 <header class="page-header">
   <h1 class="page-title">{{ page.title }}</h1>
   <p class="page-lede">{{ page.description }}</p>
+  <p class="page-resume"><a href="{{ '/resume.pdf' | relative_url }}">Download my résumé (PDF)</a></p>
 </header>
 
 <section class="timeline">
@@ -21,11 +22,12 @@ permalink: /career/
       <div class="tl-role-dates">Nov 2026 —</div>
       <div class="tl-role-body">
         <h3 class="tl-role-title">Principal Engineer</h3>
-        <p class="tl-role-prev">Staff Software Engineer · Feb 2026 — Nov 2026</p>
-        <p class="tl-role-focus">Cache platform · Catalog · Finance &amp; Compliance · Brand/Seller</p>
+        <p class="tl-role-focus">Cache platform · Catalog · Finance &amp; Compliance · Brand/Seller · Agentic AI</p>
         <ul class="tl-outcomes">
-          <li>Owning the next-generation catalog: self-healing, with catalog rules enforced through GenAI.</li>
-          <li>Driving standardisation of the org-wide cache platform for uptime and cost.</li>
+          <li>Leading three product teams, 16 engineers in all, and setting technical direction across Catalog, Finance &amp; Compliance, Cache Platform, and Brand/Seller Experience.</li>
+          <li>Owning the next-generation catalog: self-healing, with attribute governance and catalog rules enforced through GenAI, so brands onboard faster.</li>
+          <li>Leading caching for the whole org as its cache lead: one platform for all 25 engineering teams, run at 99.999% uptime.</li>
+          <li>Leading Eywa, the platform behind every agentic AI workflow at Zepto: 5M+ runs a month, including customer-support and ethics cases, saving about 10K person-days of manual work each month. Its evals layer, used by 10 teams, catches 30–40 accuracy regressions a week before they ship.</li>
           <li>Working on SDLC productivity initiatives such as centralised PR reviews, a feedback loop for self-improving agents, Skills Studio, and MCP Gateway.</li>
           <li>Running the GenAI and automation programme across the supply chain, targeted at cost reduction.</li>
         </ul>
@@ -33,17 +35,20 @@ permalink: /career/
     </div>
 
     <div class="tl-role">
-      <div class="tl-role-dates">Apr 2025 — Feb 2026</div>
+      <div class="tl-role-dates">Apr 2025 — Nov 2026</div>
       <div class="tl-role-body">
         <h3 class="tl-role-title">Staff Software Engineer</h3>
-        <p class="tl-role-focus">Finance &amp; Compliance · FnV Procurement · Brand/Seller</p>
+        <p class="tl-role-focus">Finance &amp; Compliance · FnV Procurement · Brand/Seller · Cache platform</p>
         <ul class="tl-outcomes">
+          <li>149 Redis clusters migrated to AWS ElastiCache (Valkey) with zero downtime — USD 3.6M saved on the contract renewal.</li>
           <li>$250K a year cut from infrastructure spend across Finance, Brand, Seller, Contracts, Eywa (multi-agent platform), and Supply Chain, through workflow redesign and right-sizing.</li>
           <li>Invoice retrieval across 700M+ production rows at under 200 ms, with archival that also lowered serving cost.</li>
-          <li>The backend monolith retired: workflows moved to microservices across 12 teams and 3 stacks.</li>
+          <li>The backend monolith retired: workflows moved to microservices across 12 teams and 3 stacks. Critical production incidents fell from 10 a month to zero, and delivery went from weeks to a couple of days.</li>
           <li>MongoDB moved from Atlas to self-hosted EC2 with no read downtime — under a 10-second cutover, $20K a month saved — on a migration library written for the job.</li>
           <li>500+ stability, fallback, observability, and P0 fixes landed across the vertical.</li>
-          <li>Prism (procurement, invoicing, spend) and Athena (central approvals rule engine) shipped — now how Zepto approves spend, purchase orders, layouts, and pricing.</li>
+          <li>Prism (procurement, invoicing, spend) and Athena (central approvals rule engine) shipped — now how Zepto approves spend, purchase orders, layouts, and pricing: 20K approvals a month across 4 teams and over USD 500M in payments, with fraud detection that saved about USD 1M.</li>
+          <li>Company-wide standards for Technical Requirement Documents and API contracts, adopted across Zepto, plus a skills plugin for layered AI code review: technical, stack, config, and business-coherence checks.</li>
+          <li>Seven engineers mentored to promotion: two from SDE-2 to SDE-3 and five from SDE-1 to SDE-2.</li>
           <li>Agentic AI workflows ship through CI/CD, so non-deterministic changes roll out with the same safety as code.</li>
         </ul>
       </div>
@@ -118,7 +123,8 @@ permalink: /career/
         <h3 class="tl-role-title">Software Engineer, Digital Marketplace</h3>
         <ul class="tl-outcomes">
           <li>Prepaid electricity (Indonesia) and bill payments (Philippines) launched on GrabPay, on a config-driven UI framework that let flows change without a deploy.</li>
-          <li>Bill Payments redesigned for dynamic biller requirements; a feature-versioning service for runtime control through filters.</li>
+          <li>Bill Payments redesigned for dynamic biller requirements, so a new country launches in one day instead of three weeks; a feature-versioning service for runtime control through filters.</li>
+          <li>A config-driven workflow engine designed that cut development time by 80%.</li>
           <li>Two production services moved across AWS accounts — data sources, Kafka streams, compute — for compliance.</li>
           <li>Load tested to 100×; one of two engineers picked for the Swarm SRE initiative on stability and outage reduction.</li>
         </ul>
