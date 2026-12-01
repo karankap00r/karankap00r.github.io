@@ -7,6 +7,8 @@
   var out = document.getElementById('console-out');
   var input = document.getElementById('console-in');
   var form = document.getElementById('console-form');
+  var sugBox = document.getElementById('console-sug');
+  var ghostEl = document.getElementById('console-ghost');
   var modeEl = document.getElementById('console-mode');
   if (!el || !out || !input || !form) return;
 
@@ -196,6 +198,7 @@
   var cmds = {
     help: function () {
       print('help                       this list');
+      print('tab / →                    complete a suggestion; tab again cycles', 'dim');
       print('theme list                 themes, by group');
       print('theme list --all           every theme, flat');
       print('theme list --trendy | --editor | --retro | --seasonal | --weather | --site | --light | --dark');
@@ -385,8 +388,117 @@
     save();
   }
 
-  form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value); input.value = ''; });
+  /* ---- autocomplete ----
+     Suggestions as you type: a ghost of the best match inline, and a strip of
+     chips above the prompt. Tab or → accepts; Tab again cycles (Shift+Tab back).
+     First word comes from SUGGEST_CMDS (the hidden commands stay hidden);
+     arguments come from ARGS[cmd](wordsSoFar) — add an entry for a new command. */
+  var SUGGEST_CMDS = ['help', 'theme', 'pet', 'sound', 'dock', 'size', 'expand', 'go', 'ls', 'whoami', 'clear', 'close', 'arcade'];
+  function onOff(a) { return a.length ? null : ['on', 'off']; }
+  var ARGS = {
+    theme: function (a) {
+      if (!a.length) return ['list', 'set'];
+      if (a.length > 1) return null;
+      if (a[0] === 'list') return ['--all', '--light', '--dark'].concat(Object.keys(GROUPS).map(function (g) { return '--' + g; }));
+      if (a[0] === 'set') return (window.site.themes || []).filter(function (t) { return t !== 'default'; });
+    },
+    pet: function (a) { return a.length ? null : ((window.site.pets || {}).kinds || []).concat(['off', 'list']); },
+    sound: onOff,
+    rain: onOff,
+    dock: function (a) { return a.length ? null : DOCKS; },
+    go: function (a) { return a.length ? null : Object.keys(PAGES); },
+    arcade: function (a) { return a.length ? null : ['open']; }
+  };
+  var MAX_CHIPS = 40;
+  var cyc = null;                                   /* {base, items, i} while Tab is cycling */
+
+  function complete(v) {
+    var words = v.replace(/^\s+/, '').split(/\s+/);
+    var cur = words.pop();
+    var pool = words.length ? (ARGS[words[0]] ? ARGS[words[0]](words.slice(1)) : null) : SUGGEST_CMDS;
+    var low = cur.toLowerCase();
+    return {
+      cur: cur,
+      base: v.slice(0, v.length - cur.length),
+      items: (pool || []).filter(function (s) { return s.indexOf(low) === 0; })
+    };
+  }
+  function commonPrefix(items) {
+    var p = items[0];
+    items.forEach(function (s) { while (s.indexOf(p) !== 0) p = p.slice(0, -1); });
+    return p;
+  }
+  function showChips(items, sel) {
+    sugBox.textContent = '';
+    if (!items.length) { sugBox.hidden = true; return; }
+    items.slice(0, MAX_CHIPS).forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'console-sug' + (i === sel ? ' is-sel' : '');
+      b.setAttribute('role', 'option'); b.setAttribute('aria-selected', i === sel ? 'true' : 'false');
+      b.textContent = s;
+      b.addEventListener('pointerdown', function (e) { e.preventDefault(); });   /* keep focus in the input */
+      b.addEventListener('click', function () { accept(complete(cyc ? cyc.base : input.value).base, s); });
+      sugBox.appendChild(b);
+    });
+    if (items.length > MAX_CHIPS) {
+      var more = document.createElement('span');
+      more.className = 'console-sug-more'; more.textContent = '+' + (items.length - MAX_CHIPS) + ' more';
+      sugBox.appendChild(more);
+    }
+    sugBox.hidden = false;
+    var on = sugBox.querySelector('.is-sel');
+    if (on) on.scrollIntoView({ block: 'nearest' });
+  }
+  function setGhost(rest) {
+    ghostEl.textContent = '';
+    var atEnd = input.selectionStart === input.value.length && input.scrollWidth <= input.clientWidth;
+    if (!rest || !atEnd) return;
+    var typed = document.createElement('span'); typed.className = 'typed'; typed.textContent = input.value;
+    ghostEl.appendChild(typed); ghostEl.appendChild(document.createTextNode(rest));
+  }
+  function suggest() {
+    cyc = null;
+    if (!sugBox || !ghostEl) return;
+    var v = input.value;
+    if (!v.trim()) { showChips([], -1); setGhost(''); return; }
+    var r = complete(v);
+    var exact = r.items.length === 1 && r.items[0] === r.cur.toLowerCase();
+    showChips(exact ? [] : r.items, 0);
+    setGhost(r.items.length && !exact ? r.items[0].slice(r.cur.length) : '');
+  }
+  function accept(base, word) { input.value = base + word + ' '; suggest(); input.focus(); }
+  function clearSuggest() { cyc = null; if (sugBox) showChips([], -1); if (ghostEl) setGhost(''); }
+
+  /* Returns true when the key was used for completion. */
+  function completeKey(e) {
+    if (!sugBox || !ghostEl) return false;
+    var atEnd = input.selectionStart === input.value.length;
+    if (e.key === 'ArrowRight' && atEnd && ghostEl.textContent) {
+      var r0 = complete(input.value); accept(r0.base, r0.items[0]); return true;
+    }
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return false;
+    if (!cyc) {
+      var r = complete(input.value);
+      if (!r.items.length) return true;                                  /* nothing to offer; still keep focus here */
+      if (r.items.length === 1) { accept(r.base, r.items[0]); return true; }
+      var lcp = commonPrefix(r.items);
+      if (lcp.length > r.cur.length) { input.value = r.base + lcp; suggest(); return true; }
+      cyc = { base: r.base, items: r.items, i: -1 };
+    }
+    var n = cyc.items.length;
+    cyc.i = cyc.i < 0 ? (e.shiftKey ? n - 1 : 0) : (cyc.i + (e.shiftKey ? -1 : 1) + n) % n;
+    input.value = cyc.base + cyc.items[cyc.i];
+    showChips(cyc.items, cyc.i); setGhost('');
+    return true;
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value); input.value = ''; clearSuggest(); });
+  input.addEventListener('input', suggest);
+  input.addEventListener('blur', function () { if (ghostEl) setGhost(''); });
+  input.addEventListener('focus', suggest);
   input.addEventListener('keydown', function (e) {
+    if ((e.key === 'Tab' || e.key === 'ArrowRight') && completeKey(e)) { e.preventDefault(); return; }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') clearSuggest();
     if (e.key === 'ArrowUp') { if (hIdx > 0) { hIdx--; input.value = state.history[hIdx] || ''; } e.preventDefault(); }
     else if (e.key === 'ArrowDown') { if (hIdx < state.history.length) { hIdx++; input.value = state.history[hIdx] || ''; } e.preventDefault(); }
     else if (e.key === 'Escape') { close(); }

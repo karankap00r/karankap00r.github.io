@@ -7,9 +7,13 @@
     <button type="button" class="console-close" aria-label="Close console" title="Close (Esc)">×</button>
   </div>
   <div class="console-out" id="console-out" aria-live="polite"></div>
+  <div class="console-suggest" id="console-sug" role="listbox" aria-label="Suggestions" hidden></div>
   <form class="console-form" id="console-form" autocomplete="off">
     <span class="console-prompt" aria-hidden="true">$</span>
-    <input class="console-in" id="console-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Command">
+    <span class="console-field">
+      <span class="console-ghost" id="console-ghost" aria-hidden="true"></span>
+      <input class="console-in" id="console-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Command" aria-autocomplete="list" aria-controls="console-sug">
+    </span>
   </form>
 </div>
 <script src="{{ '/assets/js/console.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
