@@ -973,7 +973,7 @@ a:hover {
    Hero
    ================================================================= */
 
-.hero { margin: 2.5rem 0 4rem; }
+.hero { margin: 2.5rem 0 4rem; display: flow-root; }
 .hero-name {
   font-size: 2.4rem;
   font-weight: 500;
@@ -988,6 +988,8 @@ a:hover {
   color: var(--text);
   max-width: var(--reading-width);
 }
+.hero-bio p { margin: 0 0 0.9rem; }
+.hero-bio p:last-child { margin-bottom: 0; }
 
 /* =================================================================
    Section labels — italic serif, no decoration
@@ -1467,9 +1469,32 @@ body.lightbox-open { overflow: hidden; }
   .hero-bio { font-size: 1.05rem; }
 }
 
-/* About page portrait: beside the opening paragraphs on wide screens, above them on phones. */
-.page-body .portrait {
+/* Homepage portrait: beside the intro on wide screens, above it on phones. */
+.hero .portrait {
   float: right; width: 168px; height: 168px; margin: 0.3rem 0 1rem 1.75rem;
   border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--rule);
 }
-@media (max-width: 560px) { .page-body .portrait { float: none; display: block; width: 132px; height: 132px; margin: 0 0 1.25rem; } }
+@media (max-width: 560px) { .hero .portrait { float: none; display: block; width: 116px; height: 116px; margin: 0 0 1.25rem; } }
+/* Link boxes under the homepage intro (from _data/links.yml). */
+.link-boxes {
+  list-style: none; margin: 1.6rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  clear: both;
+}
+.link-box {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--rule); border-radius: 8px;
+  color: var(--text); text-decoration: none; background: none;
+  font-size: 0.95rem; line-height: 1.2;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.link-box .icon { flex: none; color: var(--text-muted); }
+.link-box:hover, .link-box:focus-visible {
+  border-color: var(--text-muted); transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+.link-box:hover .icon { color: var(--text); }
+.link-box.is-primary { border-color: var(--text); font-weight: 500; }
+.link-box.is-primary .icon { color: var(--text); }
+@media (max-width: 480px) { .link-box { padding: 0.45rem 0.75rem; font-size: 0.9rem; } }

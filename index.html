@@ -3,8 +3,21 @@ layout: default
 ---
 
 <section class="hero">
+  <img class="portrait" src="{{ '/assets/img/karan.jpg' | relative_url }}" alt="Karan Kapoor" width="640" height="640">
   <h1 class="hero-name">{{ site.hero | default: site.title }}</h1>
-  <p class="hero-bio">I'm a Principal Engineer at Zepto. I've spent nine years in payments, lending, and quick commerce — distributed systems, cost, and now AI. This site is where my side projects and writing go; the work history is on the <a href="{{ '/career/' | relative_url }}">career page</a>.</p>
+  <div class="hero-bio">
+    <p>I'm a Principal Engineer at <a href="https://www.zepto.com">Zepto</a> in Bengaluru. I've spent nine years on the systems that move money and inventory — UPI at Paytm, wallets and lending at Grab, and now the finance, catalog, and infrastructure platforms at Zepto. The full history, with the numbers that are public, is on the <a href="{{ '/career/' | relative_url }}">career page</a>.</p>
+    <p>What I care about: distributed systems that stay boring under load, cost as a first-class engineering constraint, and the odd new shape of building software with LLMs. That last one is taking up a growing share of both my day job and my evenings.</p>
+    <p>Outside work, I build small things: tools I wanted for myself, AI skills and prompts I actually use, and prototypes that may or may not go anywhere. I put them here.</p>
+  </div>
+  <ul class="link-boxes">
+    {%- for link in site.data.links %}
+    {%- assign href = link.url | replace: '{email}', site.email %}
+    {%- assign first = href | slice: 0 %}
+    {%- if first == '/' %}{% assign href = href | relative_url %}{% endif %}
+    <li><a class="link-box{% if link.primary %} is-primary{% endif %}" href="{{ href }}">{% include icon.html name=link.icon %}<span>{{ link.label }}</span></a></li>
+    {%- endfor %}
+  </ul>
 </section>
 
 <section class="now">

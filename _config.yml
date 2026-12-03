@@ -49,7 +49,6 @@ nav:
   - { label: "Prototypes", url: "/prototypes/", key: "p" }
   - { label: "Blogs",      url: "/blogs/",      key: "b" }
   - { label: "Career",     url: "/career/",     key: "c" }
-  - { label: "About",      url: "/about/",      key: "a" }
 
 # Themes. Each name must have a `:root[data-theme="<name>"]` block in
 # assets/style.css. The dark list drives the sun/moon icon and color-scheme.
