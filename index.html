@@ -3,8 +3,13 @@ layout: default
 ---
 
 <section class="hero">
+  <img class="portrait" src="{{ '/assets/img/karan.jpg' | relative_url }}" alt="Karan Kapoor" width="640" height="640">
   <h1 class="hero-name">{{ site.hero | default: site.title }}</h1>
-  <p class="hero-bio">I'm a Principal Engineer at Zepto. I've spent nine years in payments, lending, and quick commerce — distributed systems, cost, and now AI. This site is where my side projects and writing go; the work history is on the <a href="{{ '/career/' | relative_url }}">career page</a>.</p>
+  <div class="hero-bio">
+    <p>I'm a Principal Engineer at <a href="https://www.zepto.com">Zepto</a> in Bengaluru. I've spent nine years on the systems that move money and inventory — UPI at Paytm, wallets and lending at Grab, and now the finance, catalog, and infrastructure platforms at Zepto. The full history, with the numbers that are public, is on the <a href="{{ '/career/' | relative_url }}">career page</a>.</p>
+    <p>What I care about: distributed systems that stay boring under load, cost as a first-class engineering constraint, and the odd new shape of building software with LLMs. That last one is taking up a growing share of both my day job and my evenings.</p>
+    <p>Outside work, I build small things: tools I wanted for myself, AI skills and prompts I actually use, and prototypes that may or may not go anywhere. They're below, along with what I write.</p>
+  </div>
 </section>
 
 <section class="now">
@@ -53,4 +58,9 @@ layout: default
   {% else %}
   <p class="empty">No posts yet — check back soon.</p>
   {% endif %}
+</section>
+
+<section class="now contact" id="contact">
+  <h2 class="section-label">Reach out</h2>
+  <p>My résumé is <a href="{{ '/resume.pdf' | relative_url }}">here as a PDF</a>. Email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a>, or find me on <a href="https://www.linkedin.com/in/kk1610/">LinkedIn</a>, <a href="https://github.com/karankap00r">GitHub</a>, <a href="https://karankap00r.medium.com/">Medium</a>, and <a href="https://scholar.google.com/citations?user=Fe-cQ4YAAAAJ">Google Scholar</a>.</p>
 </section>
